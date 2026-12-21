@@ -14,7 +14,8 @@
 `dist/` is the upload artifact; rebuild it before every deploy:
 
 ```bash
-cp index.html _headers robots.txt logo-mark.png logo-full.png dist/
+rm -rf dist && mkdir -p dist
+cp -r index.html investments holiday-bg ipda-holiday.css ipda-holiday.js ipda-jingle-bells.wav asean-2026 sino-phil-2026 _headers robots.txt logo-mark.png logo-full.png dist/
 
 CLOUDFLARE_API_TOKEN=$(cat ~/.config/ipda/cloudflare-911511) \
 CLOUDFLARE_ACCOUNT_ID=2520726af8a73ddd60097700ebec6562 \

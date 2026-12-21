@@ -2,7 +2,10 @@
 LOGO.jpg
 photo_*.jpg
 video_*.mp4
+!sino-phil-2026/*.jpg
+!sino-phil-2026/*.mp4
 *.txt
+!robots.txt
 
 # Tooling
 node_modules/

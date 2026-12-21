@@ -1,0 +1,68 @@
+
+.ipda-holiday-garland,.ipda-holiday-snow,.ipda-holiday-character,.ipda-holiday-santa{pointer-events:none;user-select:none}
+.ipda-holiday-garland{position:absolute;inset:0 0 auto;display:flex;justify-content:space-evenly;align-items:flex-start;height:17px;z-index:2;border-top:1px solid #9f7548;overflow:hidden}
+.ipda-holiday-garland--top{position:fixed;top:4rem;z-index:35;box-shadow:0 -2px 10px #17100b70}
+.ipda-holiday-bulb{display:block;width:7px;height:11px;border-radius:45% 45% 58% 58%;background:var(--bulb);box-shadow:0 0 9px var(--bulb);animation:ipda-holiday-glimmer 3.6s ease-in-out infinite alternate;animation-delay:var(--delay)}
+.ipda-holiday-bulb::before{content:"";display:block;width:5px;height:3px;background:#70553e;margin:auto}
+@keyframes ipda-holiday-glimmer{0%,25%{opacity:.5}65%,100%{opacity:1}}
+.ipda-holiday-host{position:relative}
+.ipda-holiday-snow{position:fixed;inset:0;width:100%;height:100%;z-index:27}
+.ipda-holiday-character{position:absolute;z-index:3;font-size:clamp(1.45rem,3vw,2.65rem);line-height:1.1;filter:drop-shadow(0 3px 4px #170c0a70)}
+.ipda-holiday-tree{top:-.65rem}
+.ipda-holiday-tree--left{left:clamp(.25rem,3vw,2.5rem)}
+.ipda-holiday-tree--right{right:clamp(.25rem,3vw,2.5rem)}
+.ipda-holiday-snowman{right:1.25rem;top:-1.28rem;transform:rotate(8deg);transform-origin:bottom center}
+#stakeholder-ecosystem:hover .ipda-holiday-snowman{animation:ipda-holiday-wave .65s ease-in-out 2 alternate}
+@keyframes ipda-holiday-wave{to{transform:rotate(-12deg)}}
+.ipda-holiday-santa{position:fixed;left:100%;top:5.15rem;z-index:29;font-size:2rem;white-space:nowrap;opacity:0}
+.ipda-holiday-santa.is-flying{animation:ipda-holiday-fly 8s linear}
+@keyframes ipda-holiday-fly{0%{opacity:0;transform:translateX(0)}12%,84%{opacity:.9}100%{opacity:0;transform:translateX(calc(-100vw - 8rem))}}
+.ipda-holiday-sound{position:fixed;right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));z-index:34;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border-radius:50%;border:1px solid #d9a366;background:#401e20;color:#ffdfad;cursor:pointer;box-shadow:0 4px 16px #160e11a0;font-size:1.2rem;touch-action:manipulation}
+.ipda-holiday-sound[aria-pressed="true"]{background:#eed0a0;color:#421d20}
+.ipda-holiday-sound:focus-visible{outline:2px solid #ffdc97;outline-offset:3px}
+body:has(#lightbox:not(.hidden)) .ipda-holiday-sound,body:has(header details[open]) .ipda-holiday-garland--top{visibility:hidden}
+@media(max-width:600px){.ipda-holiday-bulb:nth-child(2n){display:none}.ipda-holiday-bulb{width:5px;height:8px}.ipda-holiday-snowman{right:.55rem;top:-.9rem}.ipda-holiday-santa{font-size:1.35rem}.ipda-holiday-sound{width:2.5rem;height:2.5rem}}
+@media(prefers-reduced-motion:reduce){.ipda-holiday-bulb,#stakeholder-ecosystem:hover .ipda-holiday-snowman{animation:none}.ipda-holiday-snow,.ipda-holiday-santa{display:none}}
+
+/* Full festive treatment */
+.ipda-holiday-garland{height:23px;border-color:#e0af69}
+.ipda-holiday-bulb{width:9px;height:14px;box-shadow:0 0 12px var(--bulb),0 0 23px var(--bulb)}
+.ipda-holiday-card{position:relative}
+.ipda-holiday-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px #f4b76a60,inset 0 0 22px #efaa381f}
+.ipda-holiday-snow-family{position:absolute;z-index:3;top:-.8rem;right:.65rem;display:flex;gap:.12rem;align-items:flex-end;pointer-events:none;user-select:none;line-height:1;filter:drop-shadow(0 2px 2px #180e0caa)}
+.ipda-holiday-snow-family span{font-size:1.12rem;transform:rotate(-8deg)}
+.ipda-holiday-snow-family span:nth-child(2){font-size:1.48rem;transform:rotate(7deg)}
+.ipda-holiday-snow-family span:nth-child(3){font-size:1rem;transform:rotate(-2deg)}
+.ipda-holiday-card:is(a,figure,.gallery-item)>.ipda-holiday-snow-family{top:.4rem}
+.ipda-holiday-card:hover>.ipda-holiday-snow-family{animation:ipda-holiday-wave .55s ease-in-out 2 alternate}
+.ipda-holiday-santa{font-size:2.25rem;top:calc(5.3rem + var(--sleigh-lane,0px));filter:drop-shadow(0 0 8px #ffd37f90)}
+.ipda-holiday-santa.is-flying{animation-delay:var(--sleigh-delay,0s)}
+.ipda-holiday-bursts{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.ipda-holiday-burst{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none}
+.ipda-holiday-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--spark);box-shadow:0 0 10px var(--spark);opacity:0;animation:ipda-holiday-spark 1.65s ease-out both;animation-delay:var(--wait)}
+.ipda-holiday-confetti .ipda-holiday-spark{width:8px;height:5px;border-radius:1px;box-shadow:none;animation-name:ipda-holiday-confetti}
+@keyframes ipda-holiday-spark{0%{opacity:0;transform:scale(.4)}13%{opacity:.92}64%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@keyframes ipda-holiday-confetti{0%{opacity:0;transform:scale(.5)}13%{opacity:.95}65%{opacity:.76}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(330deg) scale(.6)}}
+.ipda-holiday-sound{display:flex;gap:.42rem;align-items:center;width:auto;min-width:2.75rem;height:2.75rem;padding:0 .9rem;font:700 .8rem/1 Inter,system-ui,sans-serif;white-space:nowrap}
+@media(max-width:600px){.ipda-holiday-bulb{width:6px;height:10px}.ipda-holiday-santa{font-size:1.6rem}.ipda-holiday-snow-family{right:.4rem;top:-.55rem}.ipda-holiday-snow-family span,.ipda-holiday-snow-family span:nth-child(3){font-size:.84rem}.ipda-holiday-snow-family span:nth-child(2){font-size:1.1rem}.ipda-holiday-sound{padding:0 .65rem}}
+@media(prefers-reduced-motion:reduce){.ipda-holiday-card:hover>.ipda-holiday-snow-family{animation:none}.ipda-holiday-bursts{display:none}}
+
+/* Festive 5-photo background slideshow */
+.ipda-holiday-bg-stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;background:#1b1213}
+.ipda-holiday-bg-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);filter:brightness(1.08) saturate(1.08);transition:opacity 1.8s ease-in-out,transform 8s ease-out;will-change:opacity,transform}
+.ipda-holiday-bg-slide.is-active{opacity:1;transform:scale(1)}
+.ipda-holiday-bg-scrim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(20,11,13,.10),rgba(18,10,12,.30) 80%)}
+body.ipda-holiday-has-bg{background:transparent!important}
+body.ipda-holiday-has-bg>main,body.ipda-holiday-has-bg>section,body.ipda-holiday-has-bg>footer{position:relative;z-index:1}
+body.ipda-holiday-has-bg #top.network-hero{background:linear-gradient(180deg,rgba(26,15,17,.22),rgba(26,15,17,.36))!important}
+body.ipda-holiday-has-bg #top.network-hero h1,body.ipda-holiday-has-bg #top.network-hero p,body.ipda-holiday-has-bg section h2{text-shadow:0 2px 14px rgba(10,5,6,.72)}
+body.ipda-holiday-has-bg #top.network-hero>img{opacity:0!important}
+body.ipda-holiday-has-bg section.bg-white,body.ipda-holiday-has-bg section.bg-slate-50,body.ipda-holiday-has-bg section.bg-navy-950{background:rgba(28,18,20,.44)!important}
+body.ipda-holiday-has-bg #news,body.ipda-holiday-has-bg .program-band-alt{background:rgba(34,22,24,.50)!important}
+body.ipda-holiday-has-bg footer{background:rgba(24,15,17,.74)!important;backdrop-filter:blur(8px)}
+body.ipda-holiday-has-bg header{background:rgba(33,21,22,.82)!important;backdrop-filter:blur(10px)}
+body.ipda-holiday-has-bg section .bg-white:not(button):not(#stakeholder-panel),body.ipda-holiday-has-bg .glass-card,body.ipda-holiday-has-bg .ipda-faq-item{background:linear-gradient(160deg,rgba(48,33,35,.72),rgba(36,24,27,.76))!important;backdrop-filter:blur(6px)}
+body.ipda-holiday-has-bg .impact-ticker>div,body.ipda-holiday-has-bg .program-card-inner,body.ipda-holiday-has-bg #news [class*="bg-navy-900"]{background:rgba(46,32,35,.72)!important;backdrop-filter:blur(5px)}
+body.ipda-holiday-has-bg .comparison-table td{background:rgba(38,26,29,.78)!important}
+body.ipda-holiday-has-bg .comparison-table tbody tr:nth-child(even) td{background:rgba(46,31,34,.82)!important}
+@media(prefers-reduced-motion:reduce){.ipda-holiday-bg-slide{transition:none;transform:none}}
