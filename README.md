@@ -6,7 +6,7 @@ Static single-page site for the **International Partnership and Development Asso
 
 - `index.html` — homepage (styles, scripts, and core photographs embedded, with seasonal theme in `ipda-holiday.css`, `ipda-holiday.js`, and `ipda-jingle-bells.wav`)
 - `investments/index.html` — Investment Opportunities & Industrial Equipment Leasing Program page
-- `investments/IPDA_Official_Proposal_Submission_Draft.pdf` — downloadable official proposal submission template (4-page A4 PDF)
+- `investments/IPDA_Official_Proposal_Submission_Draft.docx` — downloadable editable official proposal submission template (Microsoft Word `.docx`)
 - `asean-2026/`, `sino-phil-2026/` — event photography and videos
 - `ipda-holiday.css`, `ipda-holiday.js`, `ipda-jingle-bells.wav`, `holiday-bg/` — seasonal holiday styling, rotating 5-photo background, and music toggle
 - `robots.txt` — crawler rules
